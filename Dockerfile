@@ -13,4 +13,4 @@
 #     lake=s3://analytics/exports?region=eu-central-1
 #
 # https://streams.dbconvert.com/docs/mcp/standalone
-FROM slotix/stream-mcp:2.7.1
+FROM slotix/stream-mcp:2.16.0
