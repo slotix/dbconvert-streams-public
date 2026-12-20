@@ -158,6 +158,8 @@ change connections, configuration, streams, or data.
 
 DBConvert Streams exposes these **29 read-only MCP tools**. The names below
 match the live MCP server.
+The standalone server (the `.mcpb` bundle, npm, Docker) serves 17 of them:
+everything except the stream, file and S3 browsing tools.
 
 ### Connections and schema
 
