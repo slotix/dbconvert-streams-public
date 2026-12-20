@@ -148,7 +148,7 @@ change connections, configuration, streams, or data.
 
 ### AI Assistants via MCP — new in 2.4
 - Built-in MCP server: Claude, Cursor, VS Code Copilot, Windsurf, Gemini CLI, and Codex read live schemas, data, and stream state — no more pasting DDL into chat
-- **27 read-only tools**: inspect workspace connections, schemas, tables and views; run read-only SQL and federated queries; compare schemas and samples; diagnose streams; browse files and S3
+- **29 read-only tools**: inspect workspace connections, schemas, tables and views; run read-only SQL and federated queries; compare schemas and samples; diagnose streams; browse files and S3
 - One-click setup from the ✨ AI Assistants panel; Docker deployments expose `/mcp` over HTTP(S)
 - Read-only by design: only `SELECT` passes the server-side filter — the AI can look and advise, never write
 
@@ -156,12 +156,14 @@ change connections, configuration, streams, or data.
 
 ## Tools
 
-DBConvert Streams exposes these **27 read-only MCP tools**. The names below
+DBConvert Streams exposes these **29 read-only MCP tools**. The names below
 match the live MCP server.
+The standalone server (the `.mcpb` bundle, npm, Docker) serves 17 of them:
+everything except the stream, file and S3 browsing tools.
 
 ### Connections and schema
 
-- `dbconvert_list_connections` — list workspace connections
+- `dbconvert_list_data_sources` — list connected sources
 - `dbconvert_get_connection` — inspect one connection
 - `dbconvert_list_databases` — list databases
 - `dbconvert_list_schemas` — list schemas
@@ -171,6 +173,7 @@ match the live MCP server.
 ### Table and view inspection
 
 - `dbconvert_describe_table` — inspect table columns and keys
+- `dbconvert_database_overview` — describe every table of a database in one call
 - `dbconvert_preview_table` — preview table rows
 - `dbconvert_describe_view` — inspect a view
 - `dbconvert_preview_view` — preview view rows
@@ -193,6 +196,7 @@ match the live MCP server.
 - `dbconvert_get_stream_stats` — get stream throughput and statistics
 - `dbconvert_get_stream_recent_errors` — inspect recent stream errors
 - `dbconvert_get_stream_recent_logs` — inspect recent stream logs
+- `dbconvert_stream_diagnose` — diagnose one stream in one call: config, status, stats, errors
 
 ### Files and S3
 
